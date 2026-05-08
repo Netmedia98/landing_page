@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAYU CUAN — Panduan Distribusi Serbuk Kayu Profesional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-bark: #3B2A1A;
+    --color-wood: #6B4226;
+    --color-sawdust: #C9A97A;
+    --color-leaf: #2D5A27;
+    --color-leaf-light: #EDF5EC;
+    --color-danger: #8B2020;
+    --color-danger-light: #FDF2F2;
+    --color-amber: #A05C10;
+    --color-amber-light: #FFF8EF;
+    --color-parchment: #FAF6EF;
+    --color-surface: #FFFFFF;
+    --color-border: #E0D5C5;
+    --color-text: #1E1410;
+    --color-text-muted: #7A6552;
+    --nav-height: 64px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--color-parchment);
+    color: var(--color-text);
+    line-height: 1.7;
+  }
+
+  /* ===================== SCROLLBAR ===================== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--color-parchment); }
+  ::-webkit-scrollbar-thumb { background: var(--color-sawdust); border-radius: 3px; }
+
+  /* ===================== TYPOGRAPHY ===================== */
+  h1, h2, h3, h4 { font-family: 'Playfair Display', Georgia, serif; line-height: 1.25; }
+  code, .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* ===================== NAV ===================== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: var(--nav-height);
+    background: rgba(59,42,26,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,169,122,0.2);
+    display: flex; align-items: center;
+  }
+  .nav-inner {
+    max-width: 1400px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; gap: 0; width: 100%;
+  }
+  .nav-brand {
+    font-family: 'Playfair Display', serif; font-weight: 700;
+    color: var(--color-sawdust); font-size: 1.1rem;
+    white-space: nowrap; margin-right: 32px; text-decoration: none;
+  }
+  .nav-links {
+    display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; flex: 1;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-link {
+    color: rgba(201,169,122,0.7); text-decoration: none;
+    padding: 8px 14px; font-size: 0.78rem; white-space: nowrap;
+    border-radius: 4px; transition: all 0.2s; letter-spacing: 0.03em;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .nav-link:hover { color: var(--color-sawdust); background: rgba(201,169,122,0.1); }
+  .nav-link.active { color: var(--color-sawdust); background: rgba(201,169,122,0.15); }
+  .nav-print {
+    color: rgba(201,169,122,0.5); font-size: 0.75rem; cursor: pointer;
+    padding: 6px 12px; border: 1px solid rgba(201,169,122,0.2);
+    border-radius: 4px; transition: all 0.2s; margin-left: 12px; white-space: nowrap;
+    font-family: 'JetBrains Mono', monospace; background: none;
+  }
+  .nav-print:hover { border-color: var(--color-sawdust); color: var(--color-sawdust); }
+
+  /* ===================== LAYOUT ===================== */
+  .page-wrap { padding-top: var(--nav-height); }
+
+  section { padding: 80px 24px; max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.15em; color: var(--color-sawdust);
+    text-transform: uppercase; margin-bottom: 12px; display: block;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem); color: var(--color-bark);
+    margin-bottom: 8px;
+  }
+  .section-subtitle {
+    font-size: 1.05rem; color: var(--color-text-muted);
+    font-style: italic; margin-bottom: 48px;
+  }
+
+  hr.divider {
+    border: none; border-top: 1px solid var(--color-border);
+    margin: 0;
+  }
+
+  /* ===================== HERO ===================== */
+  #hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 0; max-width: none;
+    position: relative; overflow: hidden;
+    background-color: var(--color-bark);
+  }
+  .hero-texture {
+    position: absolute; inset: 0; opacity: 0.06;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(201,169,122,0.3) 2px, rgba(201,169,122,0.3) 3px),
+      repeating-linear-gradient(90deg, transparent, transparent 8px, rgba(201,169,122,0.08) 8px, rgba(201,169,122,0.08) 9px),
+      repeating-linear-gradient(15deg, transparent, transparent 20px, rgba(107,66,38,0.3) 20px, rgba(107,66,38,0.3) 21px);
+  }
+  .hero-grain {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+  .hero-inner {
+    max-width: 1100px; margin: 0 auto; padding: 120px 48px 100px;
+    position: relative; z-index: 1; width: 100%;
+  }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+    letter-spacing: 0.25em; color: var(--color-sawdust);
+    text-transform: uppercase; margin-bottom: 24px; opacity: 0.8;
+  }
+  .hero-title {
+    font-size: clamp(3rem, 8vw, 6.5rem); color: #FAF6EF;
+    line-height: 1.0; margin-bottom: 8px; font-weight: 900;
+  }
+  .hero-title span { color: var(--color-sawdust); }
+  .hero-tagline {
+    font-size: clamp(1rem, 2vw, 1.35rem); color: rgba(201,169,122,0.8);
+    font-style: italic; margin-bottom: 32px; font-weight: 300;
+  }
+  .hero-desc {
+    max-width: 620px; color: rgba(250,246,239,0.7);
+    font-size: 1.05rem; margin-bottom: 48px; line-height: 1.8;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 72px; }
+  .btn-primary {
+    background: var(--color-sawdust); color: var(--color-bark);
+    padding: 14px 32px; border-radius: 4px; text-decoration: none;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
+    font-weight: 600; letter-spacing: 0.05em; transition: all 0.2s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: #d4b589; transform: translateY(-1px); }
+  .btn-outline {
+    border: 1px solid rgba(201,169,122,0.4); color: var(--color-sawdust);
+    padding: 14px 32px; border-radius: 4px; text-decoration: none;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
+    letter-spacing: 0.05em; transition: all 0.2s;
+    background: transparent; cursor: pointer;
+  }
+  .btn-outline:hover { border-color: var(--color-sawdust); background: rgba(201,169,122,0.08); }
+
+  .metric-cards {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px;
+    border: 1px solid rgba(201,169,122,0.2); border-radius: 8px; overflow: hidden;
+  }
+  .metric-card {
+    background: rgba(255,255,255,0.04); padding: 24px 28px;
+    border-right: 1px solid rgba(201,169,122,0.15);
+  }
+  .metric-card:last-child { border-right: none; }
+  .metric-icon { font-size: 1.4rem; margin-bottom: 10px; }
+  .metric-label { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; color: rgba(201,169,122,0.55); text-transform: uppercase; margin-bottom: 6px; }
+  .metric-value { font-family: 'Playfair Display', serif; color: #FAF6EF; font-size: 1.1rem; font-weight: 600; line-height: 1.3; }
+  .metric-note { font-size: 0.75rem; color: rgba(201,169,122,0.5); margin-top: 4px; font-style: italic; }
+
+  /* ===================== CARDS ===================== */
+  .card {
+    background: var(--color-surface); border: 1px solid var(--color-border);
+    border-radius: 8px; padding: 28px 32px; margin-bottom: 16px;
+  }
+  .card-green { border-left: 4px solid var(--color-leaf); background: var(--color-leaf-light); }
+  .card-red { border-left: 4px solid var(--color-danger); background: var(--color-danger-light); }
+  .card-amber { border-left: 4px solid var(--color-amber); background: var(--color-amber-light); }
+  .card-bark { border-left: 4px solid var(--color-bark); }
+
+  .card h3, .card h4 { font-size: 1.1rem; margin-bottom: 12px; }
+  .card-green h3, .card-green h4 { color: var(--color-leaf); }
+  .card-red h3, .card-red h4 { color: var(--color-danger); }
+  .card-amber h3, .card-amber h4 { color: var(--color-amber); }
+
+  /* ===================== BADGES ===================== */
+  .badge {
+    display: inline-block; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem; font-weight: 600; letter-spacing: 0.1em;
+    padding: 3px 8px; border-radius: 3px; text-transform: uppercase;
+    vertical-align: middle; margin: 0 4px;
+  }
+  .badge-wajib { background: var(--color-danger); color: #fff; }
+  .badge-pro { background: var(--color-leaf); color: #fff; }
+  .badge-perhatian { background: var(--color-amber); color: #fff; }
+  .badge-opsional { background: #888; color: #fff; }
+
+  /* ===================== GRID ===================== */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 768px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  /* ===================== CHECKLIST ===================== */
+  .checklist-group { margin-bottom: 36px; }
+  .checklist-group-title {
+    font-family: 'Playfair Display', serif; font-size: 1.15rem;
+    color: var(--color-bark); margin-bottom: 16px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--color-border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .progress-bar-wrap {
+    background: var(--color-border); border-radius: 99px; height: 6px;
+    overflow: hidden; width: 120px; flex-shrink: 0;
+  }
+  .progress-bar-fill {
+    height: 100%; background: var(--color-leaf); border-radius: 99px;
+    transition: width 0.3s ease; width: 0%;
+  }
+
+  .checklist-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 10px 14px; border-radius: 6px; cursor: pointer;
+    transition: background 0.15s; margin-bottom: 4px;
+  }
+  .checklist-item:hover { background: rgba(107,66,38,0.05); }
+  .checklist-item input[type="checkbox"] {
+    width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px;
+    accent-color: var(--color-leaf); cursor: pointer;
+  }
+  .checklist-item label {
+    cursor: pointer; color: var(--color-text); font-size: 0.95rem;
+    transition: color 0.2s;
+  }
+  .checklist-item.checked label {
+    text-decoration: line-through; color: var(--color-text-muted);
+  }
+
+  /* ===================== ACCORDION ===================== */
+  .accordion { border: 1px solid var(--color-border); border-radius: 8px; overflow: hidden; margin-bottom: 12px; }
+  .accordion-header {
+    padding: 18px 24px; cursor: pointer; display: flex;
+    align-items: center; justify-content: space-between;
+    background: var(--color-surface); transition: background 0.15s;
+    user-select: none;
+  }
+  .accordion-header:hover { background: #f5efe4; }
+  .accordion-header h3 { font-size: 1rem; color: var(--color-bark); margin: 0; }
+  .accordion-icon {
+    width: 24px; height: 24px; flex-shrink: 0;
+    color: var(--color-sawdust); transition: transform 0.25s;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .accordion.open .accordion-icon { transform: rotate(180deg); }
+  .accordion-body {
+    display: none; padding: 0 24px 24px; background: var(--color-surface);
+  }
+  .accordion.open .accordion-body { display: block; }
+
+  /* ===================== TIMELINE ===================== */
+  .timeline { position: relative; padding-left: 40px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 14px; top: 0; bottom: 0;
+    width: 2px; background: var(--color-border);
+  }
+  .timeline-item { position: relative; margin-bottom: 40px; }
+  .timeline-dot {
+    position: absolute; left: -33px; top: 4px;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--color-sawdust); display: flex;
+    align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+    font-weight: 600; color: var(--color-bark); border: 2px solid var(--color-parchment);
+    z-index: 1;
+  }
+  .timeline-item h3 {
+    font-size: 1.1rem; color: var(--color-bark); margin-bottom: 12px;
+  }
+
+  /* ===================== TABLE ===================== */
+  .table-wrap { overflow-x: auto; border-radius: 8px; border: 1px solid var(--color-border); margin-bottom: 24px; }
+  table { width: 100%; border-collapse: collapse; background: var(--color-surface); font-size: 0.88rem; }
+  thead { background: var(--color-bark); color: #FAF6EF; position: sticky; top: 0; }
+  thead th { padding: 14px 16px; text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.06em; font-weight: 500; }
+  tbody td { padding: 12px 16px; border-bottom: 1px solid var(--color-border); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:nth-child(even) { background: rgba(201,169,122,0.04); }
+  tbody tr:hover { background: rgba(201,169,122,0.08); }
+
+  /* ===================== CALLOUT ===================== */
+  .callout {
+    border-radius: 8px; padding: 24px 28px; margin: 24px 0;
+    border-left: 4px solid;
+  }
+  .callout-amber { background: var(--color-amber-light); border-color: var(--color-amber); }
+  .callout-green { background: var(--color-leaf-light); border-color: var(--color-leaf); }
+  .callout-red { background: var(--color-danger-light); border-color: var(--color-danger); }
+  .callout-bark { background: #f2ebe0; border-color: var(--color-bark); }
+  .callout-title {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+    letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .callout-amber .callout-title { color: var(--color-amber); }
+  .callout-green .callout-title { color: var(--color-leaf); }
+  .callout-red .callout-title { color: var(--color-danger); }
+  .callout-bark .callout-title { color: var(--color-bark); }
+
+  /* ===================== LISTS ===================== */
+  .check-list { list-style: none; padding: 0; }
+  .check-list li {
+    padding: 5px 0 5px 26px; position: relative; color: var(--color-text); font-size: 0.95rem;
+  }
+  .check-list li::before { content: '✓'; position: absolute; left: 0; color: var(--color-leaf); font-weight: 700; }
+  .cross-list { list-style: none; padding: 0; }
+  .cross-list li {
+    padding: 5px 0 5px 26px; position: relative; color: var(--color-text); font-size: 0.95rem;
+  }
+  .cross-list li::before { content: '✕'; position: absolute; left: 0; color: var(--color-danger); font-weight: 700; }
+  .warn-list { list-style: none; padding: 0; }
+  .warn-list li {
+    padding: 5px 0 5px 26px; position: relative; color: var(--color-text); font-size: 0.95rem;
+  }
+  .warn-list li::before { content: '⚠'; position: absolute; left: 0; color: var(--color-amber); }
+
+  ul.plain { padding-left: 20px; }
+  ul.plain li { margin-bottom: 4px; }
+
+  /* ===================== DOS DONTS ===================== */
+  .dos-donts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 768px) { .dos-donts { grid-template-columns: 1fr; } }
+  .dos-panel { background: var(--color-leaf-light); border: 1px solid rgba(45,90,39,0.2); border-top: 4px solid var(--color-leaf); border-radius: 8px; padding: 28px; }
+  .donts-panel { background: var(--color-danger-light); border: 1px solid rgba(139,32,32,0.15); border-top: 4px solid var(--color-danger); border-radius: 8px; padding: 28px; }
+  .dos-panel h3 { color: var(--color-leaf); margin-bottom: 20px; font-size: 1.15rem; }
+  .donts-panel h3 { color: var(--color-danger); margin-bottom: 20px; font-size: 1.15rem; }
+
+  /* ===================== TOOLTIP ===================== */
+  .tooltip {
+    position: relative; cursor: help;
+    border-bottom: 1px dashed var(--color-sawdust);
+    color: var(--color-wood);
+  }
+  .tooltip::after {
+    content: attr(data-tip);
+    position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
+    background: var(--color-bark); color: #FAF6EF;
+    font-family: 'Source Serif 4', serif; font-size: 0.78rem;
+    padding: 8px 12px; border-radius: 4px; white-space: nowrap;
+    pointer-events: none; opacity: 0; transition: opacity 0.2s;
+    z-index: 50; margin-bottom: 6px; max-width: 280px; white-space: normal;
+    text-align: center;
+  }
+  .tooltip:hover::after { opacity: 1; }
+
+  /* ===================== SEARCH ===================== */
+  .search-wrap { position: relative; margin-bottom: 32px; }
+  .search-input {
+    width: 100%; padding: 14px 20px 14px 48px;
+    border: 1px solid var(--color-border); border-radius: 8px;
+    font-family: 'Source Serif 4', serif; font-size: 0.95rem;
+    background: var(--color-surface); color: var(--color-text);
+    outline: none; transition: border-color 0.2s;
+  }
+  .search-input:focus { border-color: var(--color-sawdust); }
+  .search-icon {
+    position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+    color: var(--color-text-muted); font-size: 1.1rem; pointer-events: none;
+  }
+
+  /* ===================== FOOTER ===================== */
+  footer {
+    background: var(--color-bark); color: rgba(250,246,239,0.7);
+    padding: 60px 24px; text-align: center;
+  }
+  footer .footer-brand {
+    font-family: 'Playfair Display', serif; font-size: 1.5rem;
+    color: var(--color-sawdust); margin-bottom: 16px;
+  }
+  footer p { max-width: 600px; margin: 0 auto 8px; font-size: 0.9rem; line-height: 1.8; font-style: italic; }
+  footer .footer-meta {
+    margin-top: 32px; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
+    letter-spacing: 0.08em; opacity: 0.5; font-style: normal;
+  }
+
+  /* ===================== SECTION SEPARATORS ===================== */
+  .section-sep {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; gap: 16px; padding: 0 24px;
+  }
+  .section-sep::before, .section-sep::after {
+    content: ''; flex: 1; height: 1px; background: var(--color-border);
+  }
+  .section-sep-inner {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
+    color: var(--color-sawdust); letter-spacing: 0.15em; opacity: 0.7;
+  }
+
+  /* ===================== MISC ===================== */
+  .highlight-box {
+    background: var(--color-bark); color: #FAF6EF; border-radius: 8px;
+    padding: 28px 32px; margin: 24px 0;
+  }
+  .highlight-box h4 { color: var(--color-sawdust); margin-bottom: 14px; font-size: 0.95rem; letter-spacing: 0.05em; }
+
+  .rumus-box {
+    background: var(--color-bark); border-radius: 6px; padding: 16px 20px;
+    font-family: 'JetBrains Mono', monospace; color: var(--color-sawdust);
+    font-size: 0.85rem; margin: 16px 0; letter-spacing: 0.02em;
+  }
+
+  .klaster-card {
+    background: var(--color-surface); border: 1px solid var(--color-border);
+    border-radius: 8px; padding: 24px; margin-bottom: 16px;
+    border-top: 3px solid var(--color-sawdust);
+  }
+  .klaster-card h4 { color: var(--color-bark); margin-bottom: 8px; font-size: 1rem; }
+  .klaster-card .klaster-meta {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+    color: var(--color-text-muted); margin-bottom: 12px;
+    display: flex; gap: 16px; flex-wrap: wrap;
+  }
+  .klaster-card .klaster-meta span { display: flex; align-items: center; gap: 4px; }
+
+  .priority-tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 600;
+    padding: 2px 7px; border-radius: 3px; text-transform: uppercase; letter-spacing: 0.08em;
+    margin-left: 8px;
+  }
+  .tag-first { background: var(--color-leaf); color: #fff; }
+  .tag-mid { background: var(--color-amber); color: #fff; }
+  .tag-later { background: var(--color-wood); color: #fff; }
+
+  /* ===================== PRINT ===================== */
+  @media print {
+    nav, .nav-print { display: none !important; }
+    .page-wrap { padding-top: 0 !important; }
+    section { padding: 40px 24px !important; page-break-inside: avoid; }
+    .accordion-body { display: block !important; }
+    #hero { min-height: auto !important; background: #fff !important; }
+    .hero-texture, .hero-grain { display: none; }
+    .hero-title, .hero-tagline, .hero-eyebrow, .hero-desc { color: var(--color-bark) !important; }
+    .metric-card { background: #f5f5f5 !important; border: 1px solid #ccc !important; }
+    footer { background: #fff !important; color: var(--color-text) !important; border-top: 1px solid #ccc; }
+    .btn-primary, .btn-outline, .hero-btns { display: none !important; }
+    body { font-size: 11pt; }
+  }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width: 640px) {
+    section { padding: 60px 16px; }
+    .hero-inner { padding: 100px 20px 80px; }
+    .accordion-header { padding: 16px 18px; }
+    .accordion-body { padding: 0 18px 20px; }
+    .card { padding: 20px; }
+    .timeline { padding-left: 32px; }
+    .timeline::before { left: 10px; }
+    .timeline-dot { left: -26px; width: 22px; height: 22px; font-size: 0.62rem; }
+    .dos-donts { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== NAVIGATION ========== -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="#hero">KAYU CUAN</a>
+    <div class="nav-links">
+      <a class="nav-link active" href="#hero" data-section="hero">Beranda</a>
+      <a class="nav-link" href="#fondasi" data-section="fondasi">Fondasi</a>
+      <a class="nav-link" href="#alur" data-section="alur">Alur Transaksi</a>
+      <a class="nav-link" href="#spesifikasi" data-section="spesifikasi">Spesifikasi</a>
+      <a class="nav-link" href="#legalitas" data-section="legalitas">Legalitas</a>
+      <a class="nav-link" href="#logistik" data-section="logistik">Logistik</a>
+      <a class="nav-link" href="#harga" data-section="harga">Harga Pasar</a>
+      <a class="nav-link" href="#klaster" data-section="klaster">Klaster Tangerang</a>
+      <a class="nav-link" href="#dos-donts" data-section="dos-donts">Do's &amp; Don'ts</a>
+      <a class="nav-link" href="#checklist" data-section="checklist">Checklist</a>
+    </div>
+    <button class="nav-print" onclick="window.print()">⎙ Cetak</button>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+<!-- ========== SECTION 1: HERO ========== -->
+<section id="hero" style="max-width:none;padding:0;">
+  <div class="hero-texture"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Panduan Bisnis Profesional · Distribusi Biomassa Kayu</div>
+    <h1 class="hero-title">KAYU<br><span>CUAN</span></h1>
+    <p class="hero-tagline">"Sistem Dulu, Baru Skala Besar."</p>
+    <p class="hero-desc">
+      Panduan ini dirancang untuk membantu Anda menjalankan bisnis distribusi serbuk kayu
+      secara aman, rapi, dan minim risiko — dari transaksi pertama hingga membangun
+      sistem yang dapat di-scale.
+    </p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="#fondasi">Mulai Baca →</a>
+      <a class="btn-outline" href="#checklist">Lihat Checklist →</a>
+    </div>
+    <div class="metric-cards">
+      <div class="metric-card">
+        <div class="metric-icon">🌲</div>
+        <div class="metric-label">Potensi Pasar</div>
+        <div class="metric-value">Tangerang + Banten</div>
+        <div class="metric-note">IKM, Pellet, Jamur, Peternakan</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon">💰</div>
+        <div class="metric-label">Harga Curah</div>
+        <div class="metric-value">Rp 400–600 rb/m³</div>
+        <div class="metric-note">Harga referensi pasar 2024–2025</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon">📦</div>
+        <div class="metric-label">Margin Logistik</div>
+        <div class="metric-value">10–15%</div>
+        <div class="metric-note">Dari total nilai kontrak</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon">⚠️</div>
+        <div class="metric-label">Penyusutan Berat</div>
+        <div class="metric-value">5–10%</div>
+        <div class="metric-note">Wajib diperhitungkan dalam HPP</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"><div class="section-sep-inner">✦ ✦ ✦</div></div>
+
+<!-- ========== SECTION 2: FONDASI ========== -->
+<section id="fondasi">
+  <span class="section-label">Section 02 — Persiapan</span>
+  <h2 class="section-title">Fondasi Awal</h2>
+  <p class="section-subtitle">Siapkan ini sebelum transaksi pertama dimulai</p>
+
+  <div class="callout callout-bark">
+    <div class="callout-title">💡 5 Prinsip Emas Distribusi Serbuk Kayu</div>
+    <ol style="padding-left:20px;line-height:2;">
+      <li><strong>Buyer adalah prioritas pertama</strong> — supplier menyusul setelah buyer jelas</li>
+      <li><strong>Jangan beli barang</strong> sebelum ada kepastian order</li>
+      <li><strong>Jangan tanggung semua risiko sendiri</strong> — gunakan sistem DP</li>
+      <li><strong>Mulai dari batch kecil</strong>, bangun sistem, baru scale</li>
+      <li><strong>Fokus pada repeat order</strong> — bukan transaksi besar sekali jalan</li>
+    </ol>
+  </div>
+
+  <div class="grid-2" style="margin-top:32px;">
+    <div>
+      <div class="card card-bark">
+        <h4>🗂️ A. Administrasi &amp; Sistem <span class="badge badge-wajib">Wajib</span></h4>
+        <ul class="plain" style="margin-top:10px;">
+          <li>Rekening bank aktif khusus bisnis</li>
+          <li>Nomor WhatsApp bisnis terpisah dari pribadi</li>
+          <li>WhatsApp yang rapi, profesional, responsif</li>
+          <li>Sistem pencatatan transaksi (Excel/Google Sheets)</li>
+          <li>Template invoice sederhana namun profesional</li>
+          <li>Folder/arsip digital semua bukti transaksi</li>
+        </ul>
+      </div>
+      <div class="card card-bark" style="margin-top:16px;">
+        <h4>🤝 B. Jaringan &amp; Kontak <span class="badge badge-wajib">Wajib</span></h4>
+        <ul class="plain" style="margin-top:10px;">
+          <li>Minimal 1 supplier utama yang <em>verified</em></li>
+          <li>Minimal 1 supplier cadangan</li>
+          <li>Kontak 2–3 ekspedisi/jasa pengiriman berbeda</li>
+          <li>Pemahaman geografis supplier dan buyer (jarak, jalur, waktu tempuh)</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="card card-bark">
+        <h4>🌳 C. Pemahaman Produk <span class="badge badge-wajib">Wajib</span></h4>
+        <ul class="plain" style="margin-top:10px;">
+          <li>Jenis-jenis serbuk kayu dan spesifikasinya</li>
+          <li>Perbedaan kadar air untuk tiap segmen pasar</li>
+          <li>Cara uji kadar air secara mandiri (digital &amp; sensorik)</li>
+        </ul>
+      </div>
+      <div class="callout callout-amber" style="margin-top:16px;">
+        <div class="callout-title">⚠️ Perhatian Penting</div>
+        <p style="font-size:0.92rem;">Bisnis distribusi serbuk kayu bukan bisnis modal besar, tapi bisnis <strong>sistem dan kepercayaan</strong>. Distributor pemula yang rugi bukan karena kurang modal, tapi karena tidak punya sistem — tidak catat, tidak dokumentasi, tidak evaluasi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"><div class="section-sep-inner">✦ ✦ ✦</div></div>
+
+<!-- ========== SECTION 3: ALUR TRANSAKSI ========== -->
+<section id="alur">
+  <span class="section-label">Section 03 — Operasional</span>
+  <h2 class="section-title">Alur Transaksi</h2>
+  <p class="section-subtitle">Urutan langkah yang benar — jangan pernah tertukar</p>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot">01</div>
+      <div class="accordion open" id="acc-t1">
+        <div class="accordion-header" onclick="toggleAcc('acc-t1')">
+          <h3>🔐 Lock Buyer — Prioritas Pertama</h3>
+          <div class="accordion-icon">▾</div>
+        </div>
+        <div class="accordion-body">
+          <p style="margin-bottom:14px;color:var(--color-text-muted);font-style:italic;">Pastikan buyer jelas sebelum melakukan komitmen apapun ke supplier.</p>
+          <ul class="check-list">
+            <li>Harga barang (fixed price — jangan biarkan ambigu)</li>
+            <li>Volume awal pengiriman (berapa ton/m³ untuk batch pertama)</li>
+            <li>Alamat lengkap penerima (detail: jalan, RT/RW, kelurahan, kota)</li>
+            <li>Nomor penerima aktif (yang bisa dihubungi saat barang datang)</li>
+            <li>Jam bongkar barang (apakah ada batasan waktu masuk?)</li>
+            <li>Sistem pembayaran (transfer bank / tunai / bertahap)</li>
+            <li>Besaran DP yang disepakati (berapa persen dari total nilai)</li>
+            <li>Siapa yang menanggung ongkos kirim (buyer / seller / dibagi)</li>
+            <li>Jadwal kebutuhan barang (kapan harus tiba?)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot">02</div>
+      <div class="accordion" id="acc-t2">
+        <div class="accordion-header" onclick="toggleAcc('acc-t2')">
+          <h3>💳 DP Masuk dari Buyer</h3>
+          <div class="accordion-icon">▾</div>
+        </div>
+        <div class="accordion-body">
+          <div class="callout callout-red" style="margin-bottom:16px;">
+            <div class="callout-title">⛔ Aturan Mutlak</div>
+            Jangan bergerak ke supplier sebelum DP dari buyer <strong>sudah benar-benar masuk</strong> ke rekening Anda.
+          </div>
+          <ul class="check-list">
+            <li>Konfirmasi transfer masuk secara real-time (cek mutasi bank)</li>
+            <li>Kirim bukti terima kepada buyer (screenshot mutasi)</li>
+            <li>Catat dalam sistem pencatatan transaksi</li>
+            <li>Simpan screenshot/foto bukti transfer buyer</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot">03</div>
+      <div class="accordion" id="acc-t3">
+        <div class="accordion-header" onclick="toggleAcc('acc-t3')">
+          <h3>📦 Lock Supplier &amp; Amankan Barang</h3>
+          <div class="accordion-icon">▾</div>
+        </div>
+        <div class="accordion-body">
+          <p style="margin-bottom:14px;color:var(--color-text-muted);font-style:italic;">Setelah DP buyer masuk, baru lock supplier dengan kepastian penuh.</p>
+          <ul class="check-list">
+            <li>Harga barang fix (minta konfirmasi tertulis via WA)</li>
+            <li>Barang benar-benar tersedia (ready stock — bukan janji)</li>
+            <li>Kualitas barang sesuai pesanan buyer (spesifikasi kadar air &amp; jenis kayu)</li>
+            <li>Lokasi pengambilan jelas (alamat lengkap, titik kumpul/muat)</li>
+            <li>Kapasitas stok tersedia untuk volume yang diminta</li>
+            <li>Lead time pengiriman (berapa lama dari muat ke tiba?)</li>
+            <li>Sistem pembayaran ke supplier (apakah ada DP ke supplier?)</li>
+          </ul>
+          <div class="callout callout-green" style="margin-top:14px;">
+            <div class="callout-title">💡 Pro Tip</div>
+            Gunakan DP dari buyer untuk mengamankan stok di supplier. Ini meminimalkan beban modal kerja Anda sebagai distributor perantara.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot">04</div>
+      <div class="accordion" id="acc-t4">
+        <div class="accordion-header" onclick="toggleAcc('acc-t4')">
+          <h3>🚛 Atur Logistik &amp; Pengiriman</h3>
+          <div class="accordion-icon">▾</div>
+        </div>
+        <div class="accordion-body">
+          <p style="margin-bottom:14px;color:var(--color-text-muted);font-style:italic;">Koordinasikan ekspedisi/truk secara paralel dengan konfirmasi supplier.</p>
+          <ul class="check-list" style="margin-bottom:20px;">
+            <li>Bandingkan minimal 2–3 harga ekspedisi sebelum memutuskan</li>
+            <li>Jangan pilih ekspedisi hanya karena murah (pertimbangkan keandalan)</li>
+            <li>Pastikan jadwal muat dan bongkar sudah sync</li>
+            <li>Simpan kontak driver aktif</li>
+          </ul>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Armada</th><th>Kapasitas</th><th>Estimasi Biaya/Rit</th><th>Segmen</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">CDE (Colt Diesel Engkel)</td><td>2–3 Ton</td><td>Rp 500.000 – 1.000.000</td><td>IKM Tahu/Kerupuk</td></tr>
+                <tr><td class="mono">CDD (Colt Diesel Double)</td><td>4–5 Ton</td><td>Rp 1.200.000 – 2.000.000</td><td>Media Jamur &amp; Peternakan</td></tr>
+                <tr><td class="mono">Fuso / Tronton</td><td>10–25 Ton</td><td>Rp 3.000.000 – 6.000.000</td><td>Pabrik &amp; Wood Pellet</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot">05</div>
+      <div class="accordion" id="acc-t5">
+        <div class="accordion-header" onclick="toggleAcc('acc-t5')">
+          <h3>📋 Dokumentasi Seluruh Proses</h3>
+          <div class="accordion-icon">▾</div>
+        </div>
+        <div class="accordion-body">
+          <div class="callout callout-amber" style="margin-bottom:16px;">
+            <div class="callout-title">📌 Ingat</div>
+            Dokumentasi bukan formalitas — ini adalah <strong>aset dan perlindungan hukum</strong> Anda.
+          </div>
+          <ul class="check-list">
+            <li>Invoice (simpan copy untuk diri sendiri)</li>
+            <li>Bukti transfer dari buyer &amp; ke supplier</li>
+            <li>Screenshot/chat konfirmasi buyer &amp; supplier</li>
+            <li>Foto barang SEBELUM loading (kondisi material)</li>
+            <li>Foto SAAT loading (di atas truk)</li>
+            <li>Data driver dan nomor plat kendaraan</li>
+            <li>Nota Perusahaan dari supplier (dokumen angkutan resmi)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot">06</div>
+      <div class="accordion" id="acc-t6">
+        <div class="accordion-header" onclick="toggleAcc('acc-t6')">
+          <h3>📍 Pastikan Barang Diterima Buyer</h3>
+          <div class="accordion-icon">▾</div>
+        </div>
+        <div class="accordion-body">
+          <ul class="check-list" style="margin-bottom:16px;">
+            <li>Informasikan kepada buyer estimasi waktu tiba</li>
+            <li>Pastikan ada penerima yang standby di lokasi saat barang datang</li>
+            <li>Hubungi driver untuk update posisi secara berkala</li>
+            <li>Konfirmasi kepada buyer bahwa barang sudah tiba</li>
+            <li>Tangani komplain dengan cepat dan profesional</li>
+          </ul>
+          <div class="callout callout-red">
+            <div class="callout-title">⚠️ Risiko Umum</div>
+            <ul class="plain" style="font-size:0.9rem;">
+              <li>Tidak ada penerima saat barang datang</li>
+              <li>Alamat tidak lengkap sehingga driver tersesat</li>
+              <li>Buyer komplain soal kualitas tanpa dokumentasi awal</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot">07</div>
+      <div class="accordion" id="acc-t7">
+        <div class="accordion-header" onclick="toggleAcc('acc-t7')">
+          <h3>✅ Tagih Pelunasan &amp; Evaluasi</h3>
+          <div class="accordion-icon">▾</div>
+        </div>
+        <div class="accordion-body">
+          <p style="margin-bottom:14px;color:var(--color-text-muted);font-style:italic;">Transaksi belum selesai sebelum pembayaran lunas dan evaluasi dilakukan.</p>
+          <ul class="check-list">
+            <li>Kirim invoice pelunasan segera setelah buyer konfirmasi barang diterima</li>
+            <li>Follow up pembayaran secara sopan namun konsisten</li>
+            <li>Setelah lunas: simpan semua bukti dan tutup siklus transaksi</li>
+            <li>Evaluasi: apa yang berjalan lancar? apa yang harus diperbaiki?</li>
+            <li>Catat pelajaran untuk transaksi berikutnya</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-sep"><div class="section-sep-inner">✦ ✦ ✦</div></div>
+
+<!-- ========== SECTION 4: SPESIFIKASI ========== -->
+<section id="spesifikasi">
+  <span class="section-label">Section 04 — Produk</span>
+  <h2 class="section-title">Spesifikasi Teknis</h2>
+  <p class="section-subtitle">Kenali produkmu — spesifikasi salah = transaksi gagal</p>
+
+  <div class="table-wrap" style="margin-bottom:36px;">
+    <table>
+      <thead>
+        <tr>
+          <th>Industri Target</th>
+          <th>Kadar Air (MC)</th>
+          <th>Ukuran (Mesh)</th>
+          <th>Jenis Kayu Utama</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Produksi Wood Pellet</strong></td>
+          <td class="mono">&lt; 12%</td>
+          <td class="mono">20–60 mesh</td>
+          <td>Jati, Akasia, Galam</td>
+        </tr>
+        <tr>
+          <td><strong>Media Tanam Jamur</strong></td>
+          <td class="mono">55%–60%</td>
+          <td>Kasar (Mixed)</td>
+          <td>Sengon (non-getah)</td>
+        </tr>
+        <tr>
+          <td><strong>Alas Kandang Hewan</strong></td>
+          <td class="mono">9,5%–15%</td>
+          <td>Kasar &amp; Halus</td>
+          <td>Pinus, Jati Belanda, Mahoni</td>
+        </tr>
+        <tr>
+          <td><strong>Bahan Bakar IKM</strong></td>
+          <td class="mono">&lt; 20%</td>
+          <td>Heterogen (Kasar)</td>
+          <td>Campuran Keras/Lunak</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font-size:1.3rem;color:var(--color-bark);margin-bottom:20px;">Detail Teknis per Industri</h3>
+
+  <div class="accordion" id="acc-pellet">
+    <div class="accordion-header" onclick="toggleAcc('acc-pellet')">
+      <h3>🔥 Wood Pellet — Standar Paling Ketat <span class="badge badge-wajib">Presisi Tinggi</span></h3>
+      <div class="accordion-icon">▾</div>
+    </div>
+    <div class="accordion-body">
+      <div class="grid-2">
+        <div>
+          <p style="margin-bottom:12px;">Kadar air adalah variabel paling kritis. Material dengan kadar air &gt; 12% dapat menyumbat mesin pencetak dan membutuhkan energi tambahan besar.</p>
+          <ul class="check-list">
+            <li>Standar acuan: <span class="tooltip" data-tip="International Organization for Standardization — standar mutu kayu bakar/pelet internasional">ISO 17225-2</span> atau SNI 8021:2014</li>
+            <li>Ukuran partikel ideal: 40–60 mesh</li>
+            <li>Perekat alami: tapioka atau sagu ~5% dari berat total</li>
+            <li>Nilai kalor optimal: 4.265 – 4.459 kal/g</li>
+          </ul>
+        </div>
+        <div>
+          <div class="callout callout-green">
+            <div class="callout-title">✓ Kayu Terbaik untuk Wood Pellet</div>
+            <ul class="check-list">
+              <li>Jati (nilai kalor tinggi, kadar abu rendah)</li>
+              <li>Akasia (densitas tinggi, kadar air mudah dikontrol)</li>
+              <li>Galam (biomassa lokal Kalimantan)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-jamur">
+    <div class="accordion-header" onclick="toggleAcc('acc-jamur')">
+      <h3>🍄 Media Tanam Jamur Tiram — Kelembapan Terkontrol</h3>
+      <div class="accordion-icon">▾</div>
+    </div>
+    <div class="accordion-body">
+      <div class="grid-2">
+        <div>
+          <p style="margin-bottom:12px;">Budidaya <em>Pleurotus ostreatus</em> (jamur tiram putih) memerlukan kondisi kelembapan spesifik.</p>
+          <div class="callout callout-amber">
+            <div class="callout-title">Kadar Air Ideal: 55%–60%</div>
+            <ul class="plain" style="font-size:0.88rem;">
+              <li>• &lt; 50%: miselium tidak bisa menyerap nutrisi</li>
+              <li>• &gt; 65%: pembusukan akar miselia akibat kurang O₂</li>
+            </ul>
+          </div>
+          <p style="margin-top:12px;font-size:0.9rem;"><strong>Komposisi media:</strong> Serbuk kayu (basis) + Dedak padi (fosfor &amp; vitamin) + Kapur/CaCO₃ (atur pH)</p>
+        </div>
+        <div>
+          <div class="callout callout-red">
+            <div class="callout-title">⛔ Kayu yang Dilarang</div>
+            <ul class="cross-list">
+              <li>Pinus (mengandung resin/getah)</li>
+              <li>Kayu berdamar (minyak alami meracuni miselium)</li>
+              <li>Kayu dengan kandungan minyak atsiri tinggi</li>
+            </ul>
+          </div>
+          <div class="callout callout-green" style="margin-top:12px;">
+            <div class="callout-title">✓ Kayu yang Dianjurkan</div>
+            <p>Sengon (lunak, kadar getah rendah, mudah terurai)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-kandang">
+    <div class="accordion-header" onclick="toggleAcc('acc-kandang')">
+      <h3>🐓 Alas Kandang Hewan — Kenyamanan &amp; Kebersihan</h3>
+      <div class="accordion-icon">▾</div>
+    </div>
+    <div class="accordion-body">
+      <div class="grid-2">
+        <div>
+          <p>Kadar air: <span class="mono" style="background:#f0e9dd;padding:2px 6px;border-radius:3px;">9,5%–15%</span> — kering namun tidak terlalu gersang</p>
+          <ul class="check-list" style="margin-top:12px;">
+            <li>Pinus (aroma segar, absorpsi baik)</li>
+            <li>Jati Belanda (tekstur halus, tidak mudah berjamur)</li>
+            <li>Mahoni (densitas sedang, absorpsi tinggi)</li>
+          </ul>
+        </div>
+        <div>
+          <div class="callout callout-green">
+            <div class="callout-title">🎯 Pasar yang Dapat Disasar</div>
+            <ul class="plain" style="font-size:0.9rem;">
+              <li>• Peternakan ayam broiler/layer</li>
+              <li>• Kandang kelinci, hamster, guinea pig</li>
+              <li>• Pet shop dan distributor perlengkapan hewan</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-ikm">
+    <div class="accordion-header" onclick="toggleAcc('acc-ikm')">
+      <h3>🏭 Bahan Bakar IKM — Volume Besar, Margin Tipis</h3>
+      <div class="accordion-icon">▾</div>
+    </div>
+    <div class="accordion-body">
+      <div class="grid-2">
+        <div>
+          <p>Segmen paling kompetitif dari sisi harga, namun volume permintaan paling besar dan frekuensi pembelian paling tinggi (harian).</p>
+          <ul class="plain" style="margin-top:12px;">
+            <li>• Standar minimal: kadar air &lt; 20%</li>
+            <li>• Ukuran: heterogen/kasar</li>
+            <li>• Jenis kayu: campuran keras dan lunak dapat diterima</li>
+          </ul>
+        </div>
+        <div>
+          <div class="callout callout-amber">
+            <div class="callout-title">Target Industri Tangerang–Banten</div>
+            <ul class="plain" style="font-size:0.9rem;">
+              <li>• Pabrik tahu (ketel uap berbahan bakar serbuk kayu)</li>
+              <li>• Pabrik kerupuk (penggorengan &amp; pengeringan)</li>
+              <li>• IKM makanan tradisional lain yang masih pakai tungku</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-size:1.3rem;color:var(--color-bark);margin:36px 0 20px;">Panduan Uji Kadar Air di Lapangan</h3>
+
+  <div class="accordion" id="acc-meter">
+    <div class="accordion-header" onclick="toggleAcc('acc-meter')">
+      <h3>📟 Metode 1: Alat Digital (Moisture Meter) <span class="badge badge-pro">Rekomen</span></h3>
+      <div class="accordion-icon">▾</div>
+    </div>
+    <div class="accordion-body">
+      <div class="grid-2">
+        <div>
+          <p><strong>Alat rekomendasi:</strong> TK-100W atau MD-2G+</p>
+          <p style="margin-top:8px;"><strong>Rentang deteksi TK-100W:</strong> 0%–60% | Akurasi: ±0,5%</p>
+          <ul class="check-list" style="margin-top:14px;">
+            <li>Ambil sampel dari minimal 3 titik berbeda</li>
+            <li>Tancapkan probe ke dalam material</li>
+            <li>Catat angka yang muncul di layar</li>
+            <li>Hitung rata-rata dari 3 titik pengujian</li>
+            <li>Bandingkan dengan standar industri target</li>
+          </ul>
+        </div>
+        <div>
+          <div class="callout callout-amber">
+            <div class="callout-title">⚠️ Penting</div>
+            Uji dari BEBERAPA TITIK — terutama jika material disimpan di area terbuka. Bagian bawah tumpukan sering lebih lembap dari bagian atas.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-squeeze">
+    <div class="accordion-header" onclick="toggleAcc('acc-squeeze')">
+      <h3>✋ Metode 2: Squeeze Test (Uji Genggam) — Tanpa Alat</h3>
+      <div class="accordion-icon">▾</div>
+    </div>
+    <div class="accordion-body">
+      <div class="grid-3" style="gap:12px;">
+        <div class="card card-green" style="padding:20px;">
+          <h4 style="font-size:0.9rem;margin-bottom:8px;">MC &lt; 20% — Kering</h4>
+          <p style="font-size:0.88rem;">Saat serbuk diremas kuat lalu dilepas, material langsung terurai menjadi partikel lepas. Tidak ada bekas air di telapak tangan.</p>
+        </div>
+        <div class="card card-amber" style="padding:20px;">
+          <h4 style="font-size:0.9rem;margin-bottom:8px;">MC 55%–60% — Ideal Jamur</h4>
+          <p style="font-size:0.88rem;">Serbuk membentuk gumpalan solid yang tidak pecah saat genggaman dibuka, NAMUN tidak ada tetesan air keluar dari sela jari.</p>
+        </div>
+        <div class="card card-red" style="padding:20px;">
+          <h4 style="font-size:0.9rem;margin-bottom:8px;">MC &gt; 65% — Terlalu Basah</h4>
+          <p style="font-size:0.88rem;">Saat diremas, tetesan air keluar secara nyata dari sela jari. Material harus melalui proses air drying terlebih dahulu.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-oven">
+    <div class="accordion-header" onclick="toggleAcc('acc-oven')">
+      <h3>🔬 Metode 3: Oven-Dry ASTM D4442 (Standar Legal)</h3>
+      <div class="accordion-icon">▾</div>
+    </div>
+    <div class="accordion-body">
+      <p>Digunakan untuk keperluan pengujian formal/legal. Sampel dikeringkan pada suhu <span class="mono">103°C ± 2°C</span> hingga berat konstan.</p>
+      <p style="margin-top:10px;"><strong>Formula:</strong> Kadar air = persentase kehilangan berat terhadap berat kering oven.</p>
+      <div class="callout callout-bark" style="margin-top:14px;">
+        <div class="callout-title">📌 Rujukan Tertinggi</div>
+        Metode ini adalah rujukan yang dapat dipertanggungjawabkan secara hukum. Gunakan untuk kontrak dengan nilai tinggi atau sengketa kualitas.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"><div class="section-sep-inner">✦ ✦ ✦</div></div>
+
+<!-- ========== SECTION 5: LEGALITAS ========== -->
+<section id="legalitas">
+  <span class="section-label">Section 05 — Regulasi</span>
+  <h2 class="section-title">Legalitas &amp; Regulasi</h2>
+  <p class="section-subtitle">Legalitas bukan formalitas — ini perlindungan bisnis Anda</p>
+
+  <h3 style="font-size:1.2rem;color:var(--color-bark);margin-bottom:16px;">Pilihan Kode <span class="tooltip" data-tip="Klasifikasi Baku Lapangan Usaha Indonesia — kode resmi untuk jenis usaha yang didaftarkan ke OSS">KBLI</span> yang Tepat</h3>
+
+  <div class="table-wrap" style="margin-bottom:32px;">
+    <table>
+      <thead>
+        <tr><th>Kode</th><th>Nama</th><th>Kapan Digunakan</th></tr>
+      </thead>
+      <tbody>
+        <tr style="background:rgba(45,90,39,0.05);">
+          <td class="mono" style="color:var(--color-leaf);font-weight:700;">4679</td>
+          <td><strong>Perdagangan Besar Produk Lainnya Termasuk Limbah dan Skrap</strong></td>
+          <td>✅ <strong>Rekomendasi Utama</strong> — untuk distributor murni tanpa fasilitas pengolahan</td>
+        </tr>
+        <tr>
+          <td class="mono">46696</td>
+          <td>Perdagangan Besar Barang Bekas dan Sisa-Sisa Tak Terpakai</td>
+          <td>Alternatif jika fokus pada pengumpulan material sisa</td>
+        </tr>
+        <tr>
+          <td class="mono">16295</td>
+          <td>Industri Kayu Bakar dan Pelet dari Kayu</td>
+          <td>WAJIB jika melakukan pressing/pemadatan serbuk menjadi pelet</td>
+        </tr>
+        <tr>
+          <td class="mono">16101</td>
+          <td>Industri Penggergajian Kayu</td>
+          <td>Kode untuk supplier (sawmill) — bukan distributor</td>
+        </tr>
+        <tr>
+          <td class="mono">46636</td>
+          <td>Perdagangan Besar Bahan Konstruksi Dari Kayu</td>
+          <td>Relevan jika juga menjual papan gergajian/kayu olahan</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-green" style="margin-bottom:36px;">
+    <div class="callout-title">💡 Rekomendasi</div>
+    Gunakan KBLI <strong>4679</strong>. Kode ini memberikan fleksibilitas mengelola berbagai jenis sisa industri kayu tanpa terbebani regulasi industri manufaktur yang lebih kompleks. Daftarkan melalui sistem <span class="tooltip" data-tip="Online Single Submission — sistem perizinan berusaha terintegrasi yang dikelola oleh pemerintah Indonesia">OSS</span> berbasis risiko.
+  </div>
+
+  <h3 style="font-size:1.2rem;color:var(--color-bark);margin-bottom:16px;">Dokumen Angkutan Hasil Hutan</h3>
+  <p style="margin-bottom:20px;color:var(--color-text-muted);font-style:italic;">Dasar Hukum: UU No. 41 Tahun 1999 tentang Kehutanan melarang pengangkutan hasil hutan tanpa dokumen sah.</p>
+
+  <div class="grid-3" style="margin-bottom:32px;">
+    <div class="card card-amber">
+      <h4><span class="tooltip" data-tip="Surat Angkutan Kayu Rakyat — untuk kayu dari lahan milik masyarakat">SAKR</span></h4>
+      <p style="font-size:0.88rem;margin-top:8px;"><strong>Untuk:</strong> Kayu budidaya dari hutan hak (lahan milik masyarakat)</p>
+      <p style="font-size:0.88rem;margin-top:6px;"><strong>Penerbit:</strong> Pemilik lahan secara mandiri (setelah UU Cipta Kerja)</p>
+    </div>
+    <div class="card card-amber">
+      <h4><span class="tooltip" data-tip="Surat Keterangan Asal Usul — dikeluarkan pejabat desa untuk hasil hutan dari lahan masyarakat">SKAU</span></h4>
+      <p style="font-size:0.88rem;margin-top:8px;"><strong>Untuk:</strong> Hasil hutan kayu dari hutan hak atau lahan masyarakat</p>
+      <p style="font-size:0.88rem;margin-top:6px;"><strong>Penerbit:</strong> Pejabat desa setempat</p>
+    </div>
+    <div class="card card-green" style="border-top:3px solid var(--color-leaf);">
+      <h4>Nota Perusahaan <span class="badge badge-wajib">Per Pengiriman</span></h4>
+      <p style="font-size:0.88rem;margin-top:8px;"><strong>Untuk:</strong> Produk limbah industri kayu (serpih, serbuk, arang)</p>
+      <p style="font-size:0.88rem;margin-top:6px;"><strong>Penerbit:</strong> Industri/pabrik pengirim (supplier Anda)</p>
+      <ul class="plain" style="font-size:0.82rem;margin-top:8px;">
+        <li>• Nama &amp; alamat pengirim dan penerima</li>
+        <li>• Volume dan jenis kayu</li>
+        <li>• Referensi dokumen asal-usul (nomor SKAU/SAKR)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="font-size:1.2rem;color:var(--color-bark);margin-bottom:16px;">Cara Membangun Kepercayaan Tanpa PT/CV</h3>
+  <div class="grid-2">
+    <div class="card card-green">
+      <h4>✅ Yang Harus Dilakukan</h4>
+      <ul class="check-list" style="margin-top:10px;">
+        <li>Gunakan nama usaha sederhana yang mudah diingat</li>
+        <li>Buat invoice yang rapi (logo, nomor invoice, detail lengkap)</li>
+        <li>Gunakan komunikasi profesional (bahasa formal, respons cepat)</li>
+        <li>Jelaskan bahwa Anda "handle distribusi dan pengadaan"</li>
+        <li>Fokus pada ketepatan waktu dan kualitas</li>
+      </ul>
+    </div>
+    <div class="card card-red">
+      <h4>❌ Yang Harus Dihindari</h4>
+      <ul class="cross-list" style="margin-top:10px;">
+        <li>Berbohong soal legalitas usaha</li>
+        <li>Mengklaim memiliki gudang atau armada sendiri jika tidak ada</li>
+        <li>Menggunakan kata-kata ragu: "mungkin", "kayaknya", "insya Allah ya"</li>
+        <li>Mengaku perusahaan besar jika belum ada sistem yang mendukung</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"><div class="section-sep-inner">✦ ✦ ✦</div></div>
+
+<!-- ========== SECTION 6: LOGISTIK ========== -->
+<section id="logistik">
+  <span class="section-label">Section 06 — Operasional</span>
+  <h2 class="section-title">Logistik &amp; Biaya Operasional</h2>
+  <p class="section-subtitle">Logistik yang tepat = margin yang selamat</p>
+
+  <div class="table-wrap" style="margin-bottom:36px;">
+    <table>
+      <thead>
+        <tr><th>Tipe Armada</th><th>Kapasitas</th><th>Estimasi Biaya/Rit</th><th>Segmen Target</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono">CDE (Colt Diesel Engkel)</td>
+          <td>2–3 Ton</td>
+          <td style="color:var(--color-leaf);font-weight:600;">Rp 500.000 – 1.000.000</td>
+          <td>IKM Tahu / Kerupuk</td>
+        </tr>
+        <tr>
+          <td class="mono">CDD (Colt Diesel Double)</td>
+          <td>4–5 Ton</td>
+          <td style="color:var(--color-amber);font-weight:600;">Rp 1.200.000 – 2.000.000</td>
+          <td>Media Jamur &amp; Peternakan</td>
+        </tr>
+        <tr>
+          <td class="mono">Fuso / Tronton</td>
+          <td>10–25 Ton</td>
+          <td style="color:var(--color-danger);font-weight:600;">Rp 3.000.000 – 6.000.000</td>
+          <td>Bahan Baku Pabrik &amp; Wood Pellet</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:0.85rem;color:var(--color-text-muted);margin-top:-24px;margin-bottom:36px;">Biaya operasi rata-rata: Rp 107–300 per ton-km · Margin profit pengiriman: 10–15% dari total nilai kontrak</p>
+
+  <h3 style="font-size:1.2rem;color:var(--color-bark);margin-bottom:20px;">⚠️ Fenomena Penyusutan Berat — Wajib Diperhitungkan</h3>
+
+  <div class="grid-3" style="margin-bottom:24px;">
+    <div class="card" style="border-top:3px solid var(--color-amber);">
+      <div style="font-size:1.5rem;margin-bottom:8px;">💨</div>
+      <h4 style="font-size:0.95rem;color:var(--color-amber);margin-bottom:8px;">1. Evaporasi Selama Perjalanan</h4>
+      <p style="font-size:0.87rem;">Serbuk kehilangan kadar air saat diangkut, terutama truk terbuka.</p>
+      <p style="margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--color-danger);">Estimasi: 2%–4% kadar air / ±40 km</p>
+    </div>
+    <div class="card" style="border-top:3px solid var(--color-amber);">
+      <div style="font-size:1.5rem;margin-bottom:8px;">📳</div>
+      <h4 style="font-size:0.95rem;color:var(--color-amber);margin-bottom:8px;">2. Penyusutan Mekanis (Settling)</h4>
+      <p style="font-size:0.87rem;">Getaran selama perjalanan membuat partikel mengisi ruang kosong, menurunkan volume visual.</p>
+      <p style="margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--color-danger);">Estimasi kerugian berat: ±9%</p>
+    </div>
+    <div class="card" style="border-top:3px solid var(--color-amber);">
+      <div style="font-size:1.5rem;margin-bottom:8px;">⏱️</div>
+      <h4 style="font-size:0.95rem;color:var(--color-amber);margin-bottom:8px;">3. Efisiensi Bongkar Muat</h4>
+      <p style="font-size:0.87rem;">Waktu bongkar = biaya terselubung yang mempengaruhi total margin.</p>
+      <p style="margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--color-text-muted);">Manual: 0,38 detik/kg · Dump: 0,08 detik/kg</p>
+    </div>
+  </div>
+
+  <div class="callout callout-amber" style="margin-bottom:24px;">
+    <div class="callout-title">📌 Strategi Mitigasi Penyusutan</div>
+    <ul class="check-list">
+      <li>Gunakan terpal kedap angin saat pengiriman</li>
+      <li>Kemas dalam karung jumbo (jumbo bag) untuk minimalkan paparan udara</li>
+      <li>Jadwalkan pengiriman malam hari/dini hari (suhu lebih rendah = evaporasi lebih lambat)</li>
+      <li>Hitung 5–10% faktor penyusutan dalam harga jual</li>
+    </ul>
+  </div>
+
+  <div class="rumus-box">
+    📌 RUMUS AMAN:<br>
+    Harga Jual = HPP + Ongkir + (HPP × 10% penyusutan) + Margin Keuntungan
+  </div>
+</section>
+
+<div class="section-sep"><div class="section-sep-inner">✦ ✦ ✦</div></div>
+
+<!-- ========== SECTION 7: HARGA ========== -->
+<section id="harga">
+  <span class="section-label">Section 07 — Pasar</span>
+  <h2 class="section-title">Harga Pasar</h2>
+  <p class="section-subtitle">Pahami harga pasar — jangan jual terlalu murah, jangan terlalu mahal</p>
+
+  <div class="table-wrap" style="margin-bottom:28px;">
+    <table>
+      <thead>
+        <tr><th>Kategori Produk</th><th>Satuan</th><th>Rentang Harga (Rp)</th><th>Keterangan</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Serbuk Gergaji Halus (Sengon)</td>
+          <td>Karung (10 kg)</td>
+          <td class="mono" style="color:var(--color-leaf);font-weight:600;">25.000 – 60.000</td>
+          <td>Umum untuk media jamur</td>
+        </tr>
+        <tr>
+          <td>Serbuk Jati Belanda / Pinus</td>
+          <td>Karung (10 kg)</td>
+          <td class="mono" style="color:var(--color-amber);font-weight:600;">57.000 – 138.000</td>
+          <td>Premium untuk alas hewan peliharaan</td>
+        </tr>
+        <tr>
+          <td>Serbuk Kayu Curah (Truckload)</td>
+          <td>Per m³</td>
+          <td class="mono" style="color:var(--color-amber);font-weight:600;">400.000 – 600.000</td>
+          <td>Bahan bakar IKM</td>
+        </tr>
+        <tr>
+          <td>Wood Pellet (Standard)</td>
+          <td>Per Ton</td>
+          <td class="mono" style="color:var(--color-danger);font-weight:600;">1.800.000 – 2.600.000</td>
+          <td>Energi industri / ekspor</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid-2">
+    <div class="callout callout-bark">
+      <div class="callout-title">📊 Harga Beli dari Sawmill</div>
+      <p style="font-size:1.3rem;font-family:'Playfair Display',serif;font-weight:700;color:var(--color-sawdust);margin:8px 0;">±Rp 414.818 / m³</p>
+      <p style="font-size:0.88rem;opacity:0.8;">(harga curah dari sawmill sebagai referensi modal)</p>
+    </div>
+    <div class="callout callout-green">
+      <div class="callout-title">💡 Tips Optimasi Margin</div>
+      <p style="font-size:0.9rem;">Pembelian curah dari sawmill + pengemasan mandiri dalam karung dapat menghasilkan margin lebih tinggi dibandingkan jual curah kembali. Perhitungkan biaya tenaga kerja pengemasan dalam kalkulasi margin.</p>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"><div class="section-sep-inner">✦ ✦ ✦</div></div>
+
+<!-- ========== SECTION 8: KLASTER ========== -->
+<section id="klaster">
+  <span class="section-label">Section 08 — Pemetaan</span>
+  <h2 class="section-title">Klaster Pasar Tangerang–Banten</h2>
+  <p class="section-subtitle">Peta peluang pasar — fokus di sini dulu</p>
+
+  <h3 style="font-size:1.15rem;color:var(--color-bark);margin-bottom:16px;">🍽️ Segmen Industri Pangan Tradisional (Bahan Bakar)</h3>
+
+  <div class="klaster-card">
+    <h4>Klaster Neglasari &amp; Karawaci — Pabrik Tahu <span class="priority-tag tag-first">Prioritas Awal</span></h4>
+    <div class="klaster-meta">
+      <span>📍 Neglasari &amp; Karawaci, Tangerang</span>
+      <span>🔁 Frekuensi: Harian / Mingguan</span>
+      <span>📦 Volume: Kecil–Menengah</span>
+    </div>
+    <p style="font-size:0.9rem;">Karakteristik: IKM yang masih pakai tungku serbuk kayu untuk ketel uap. Cocok untuk membangun track record dan repeat order.</p>
+    <div style="margin-top:12px;font-size:0.85rem;color:var(--color-text-muted);">Contoh target: Tahu Fajar Baru (Neglasari) · Pabrik Tahu Putra Jaya (Karawaci)</div>
+  </div>
+
+  <div class="klaster-card">
+    <h4>Setu, Tangerang Selatan — Pabrik Tahu Na Po Tet <span class="priority-tag tag-first">Prioritas Awal</span></h4>
+    <div class="klaster-meta">
+      <span>📍 Bakti Jaya, Setu, Tangerang Selatan</span>
+      <span>📅 Berdiri sejak 1965</span>
+    </div>
+    <p style="font-size:0.9rem;">Pabrik tahu tertua di Tangerang. Volume produksi besar → kebutuhan bahan bakar signifikan. Strategi penetrasi: pendekatan langsung ke bagian pengadaan/pembelian.</p>
+  </div>
+
+  <div class="klaster-card">
+    <h4>Cisoka &amp; Solear — Sentra Kerupuk <span class="priority-tag tag-mid">Ekspansi Menengah</span></h4>
+    <div class="klaster-meta">
+      <span>📍 Cisoka &amp; Solear, Tangerang</span>
+      <span>📦 Volume: Masif</span>
+      <span>🔁 Frekuensi: Tinggi</span>
+    </div>
+    <p style="font-size:0.9rem;">Klaster pabrik kerupuk dengan konsumsi serbuk kayu masif untuk penggorengan dan pengeringan. Perlu kredibilitas dulu sebelum masuk.</p>
+    <div style="margin-top:12px;font-size:0.85rem;color:var(--color-text-muted);">Target: Rumah Snack, Pabrik Kerupuk Cisoka, dan IKM kerupuk sejenis</div>
+  </div>
+
+  <h3 style="font-size:1.15rem;color:var(--color-bark);margin:36px 0 16px;">⚡ Segmen Industri Wood Pellet &amp; Biomassa</h3>
+
+  <div class="klaster-card">
+    <h4>PT Citra Berkah Mandiri — Balaraja <span class="priority-tag tag-later">Ekspansi Lanjutan</span></h4>
+    <div class="klaster-meta">
+      <span>📍 Balaraja, Tangerang</span>
+      <span>🏭 Industri kayu &amp; penyediaan pelet</span>
+    </div>
+    <p style="font-size:0.9rem;">Mitra strategis atau buyer bahan baku mentah (serbuk belum diproses). Nilai strategis tinggi sebagai jangkar pendapatan jangka panjang jika berhasil masuk.</p>
+  </div>
+
+  <div class="klaster-card">
+    <h4>PT Lancar Inti Maju — Cisauk <span class="priority-tag tag-later">Ekspansi Lanjutan</span></h4>
+    <div class="klaster-meta">
+      <span>📍 Cisauk, Tangerang Selatan</span>
+      <span>🏭 Pengadaan komoditas biomassa</span>
+    </div>
+    <p style="font-size:0.9rem;">Kebutuhan: input serbuk berkualitas tinggi untuk proses produksi arang kayu dan briket. Standar kualitas lebih ketat — butuh sistem yang matang.</p>
+  </div>
+
+  <div class="klaster-card">
+    <h4>Rumah Komoditi — Distributor Lokal Tangerang <span class="priority-tag tag-mid">Kolaborasi</span></h4>
+    <div class="klaster-meta">
+      <span>📍 Tangerang</span>
+      <span>📦 Distributor wood pellet &amp; bahan baku</span>
+    </div>
+    <p style="font-size:0.9rem;">Peluang kolaborasi atau menjadi sub-supplier untuk jaringan distribusi yang sudah ada. Lebih cepat masuk pasar dengan bergabung dalam ekosistem yang ada.</p>
+  </div>
+
+  <div class="highlight-box" style="margin-top:28px;">
+    <h4>🗺️ Strategi Penetrasi Bertahap</h4>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:16px;">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;color:var(--color-sawdust);margin-bottom:6px;">FASE 1 — BATCH PERTAMA</div>
+        <p style="font-size:0.88rem;">Setu &amp; Neglasari (pabrik tahu) — volume kecil, frekuensi tinggi, mudah pendekatan</p>
+      </div>
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;color:var(--color-sawdust);margin-bottom:6px;">FASE 2 — EKSPANSI</div>
+        <p style="font-size:0.88rem;">Cisoka/Solear (kerupuk) — volume lebih besar, perlu kredibilitas dulu</p>
+      </div>
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;color:var(--color-sawdust);margin-bottom:6px;">FASE 3 — SCALE UP</div>
+        <p style="font-size:0.88rem;">Balaraja &amp; Cisauk (wood pellet/biomassa) — volume besar, butuh sistem yang matang</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"><div class="section-sep-inner">✦ ✦ ✦</div></div>
+
+<!-- ========== SECTION 9: DOS & DON'TS ========== -->
+<section id="dos-donts">
+  <span class="section-label">Section 09 — Rambu-Rambu</span>
+  <h2 class="section-title">Do's &amp; Don'ts</h2>
+  <p class="section-subtitle">Baca ini sebelum setiap transaksi</p>
+
+  <div class="dos-donts">
+    <div class="dos-panel">
+      <h3>✅ Yang Harus Dilakukan</h3>
+      <h4 style="font-size:0.85rem;color:var(--color-leaf);margin-bottom:8px;font-family:'JetBrains Mono',monospace;letter-spacing:0.08em;">KOMUNIKASI &amp; NEGOSIASI</h4>
+      <ul class="check-list" style="margin-bottom:20px;">
+        <li>Gunakan jawaban yang tenang, jelas, dan percaya diri</li>
+        <li>Jelaskan bahwa Anda menangani distribusi dan pengadaan</li>
+        <li>Fokus pada sistem dan keamanan transaksi</li>
+        <li>Respons cepat dan konsisten</li>
+        <li>Gunakan bahasa formal tapi tidak kaku</li>
+      </ul>
+      <h4 style="font-size:0.85rem;color:var(--color-leaf);margin-bottom:8px;font-family:'JetBrains Mono',monospace;letter-spacing:0.08em;">SISTEM &amp; KEUANGAN</h4>
+      <ul class="check-list" style="margin-bottom:20px;">
+        <li>Catat seluruh arus uang secara real-time</li>
+        <li>Simpan semua bukti transfer (screenshot + print)</li>
+        <li>Pisahkan rekening bisnis dari rekening pribadi</li>
+        <li>Bangun sistem dulu sebelum scale volume besar</li>
+      </ul>
+      <h4 style="font-size:0.85rem;color:var(--color-leaf);margin-bottom:8px;font-family:'JetBrains Mono',monospace;letter-spacing:0.08em;">KUALITAS &amp; PRODUK</h4>
+      <ul class="check-list" style="margin-bottom:20px;">
+        <li>Lakukan pengujian kadar air sebelum setiap pengiriman</li>
+        <li>Pastikan spesifikasi material sesuai kebutuhan buyer</li>
+        <li>Minta dokumentasi foto sebelum dan saat loading</li>
+        <li>Gunakan armada yang tepat sesuai volume</li>
+      </ul>
+      <h4 style="font-size:0.85rem;color:var(--color-leaf);margin-bottom:8px;font-family:'JetBrains Mono',monospace;letter-spacing:0.08em;">REPUTASI</h4>
+      <ul class="check-list">
+        <li>Bangun reputasi dari transaksi kecil yang rapi</li>
+        <li>Fokus pada repeat order — buyer loyal lebih berharga</li>
+        <li>Tepati setiap komitmen yang sudah dibuat</li>
+        <li>Evaluasi setiap transaksi untuk perbaikan sistem</li>
+      </ul>
+    </div>
+    <div class="donts-panel">
+      <h3>❌ Yang Harus Dihindari</h3>
+      <h4 style="font-size:0.85rem;color:var(--color-danger);margin-bottom:8px;font-family:'JetBrains Mono',monospace;letter-spacing:0.08em;">FATAL — BISA MERUSAK BISNIS</h4>
+      <ul class="cross-list" style="margin-bottom:20px;">
+        <li><strong>Mengeluarkan uang ke supplier sebelum DP buyer masuk</strong></li>
+        <li>Menjanjikan barang ke buyer sebelum supplier ready stock</li>
+        <li>Mengirim uang tanpa ada kepastian atau bukti asal barang</li>
+        <li>Masuk ke volume besar tanpa pengalaman dan sistem matang</li>
+        <li>Berbohong soal legalitas atau kapasitas usaha</li>
+      </ul>
+      <h4 style="font-size:0.85rem;color:var(--color-danger);margin-bottom:8px;font-family:'JetBrains Mono',monospace;letter-spacing:0.08em;">BERBAHAYA — MENINGKATKAN RISIKO</h4>
+      <ul class="warn-list" style="margin-bottom:20px;">
+        <li>Overpromise kepada buyer atau supplier</li>
+        <li>Menanggung semua biaya dan risiko sendiri tanpa sistem DP</li>
+        <li>Mengabaikan detail kecil (alamat tidak lengkap, nominal salah)</li>
+        <li>Memilih ekspedisi hanya karena paling murah</li>
+        <li>Masuk ke transaksi besar tanpa dokumentasi lengkap</li>
+      </ul>
+      <h4 style="font-size:0.85rem;color:var(--color-danger);margin-bottom:8px;font-family:'JetBrains Mono',monospace;letter-spacing:0.08em;">KESALAHAN TEKNIS UMUM</h4>
+      <ul class="cross-list">
+        <li>Tidak mengecek kadar air sebelum pengiriman</li>
+        <li>Mengirim jenis kayu yang salah untuk segmen industri</li>
+        <li>Menggunakan kayu bergetah/berminyak untuk media jamur</li>
+        <li>Tidak memperhitungkan faktor penyusutan dalam harga jual</li>
+        <li>Tidak membawa Nota Perusahaan saat pengiriman</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"><div class="section-sep-inner">✦ ✦ ✦</div></div>
+
+<!-- ========== SECTION 10: CHECKLIST ========== -->
+<section id="checklist">
+  <span class="section-label">Section 10 — Operasional</span>
+  <h2 class="section-title">Checklist Lengkap</h2>
+  <p class="section-subtitle">Centang sebelum bergerak — jangan lewati satupun</p>
+
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input class="search-input" type="text" placeholder="Cari item checklist..." oninput="filterChecklist(this.value)">
+  </div>
+
+  <!-- Checklist A -->
+  <div class="checklist-group" id="cg-a">
+    <div class="checklist-group-title">
+      A. Sebelum Menerima Order
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="pb-a"></div></div>
+    </div>
+    <div id="cl-a">
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Rekening bank bisnis aktif dan terpisah dari pribadi</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Template invoice sudah siap</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Kontak supplier utama dan cadangan tersimpan</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Kontak 2–3 ekspedisi tersimpan</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Sistem pencatatan transaksi (Excel/Google Sheets) siap</label></div>
+    </div>
+  </div>
+
+  <!-- Checklist B -->
+  <div class="checklist-group" id="cg-b">
+    <div class="checklist-group-title">
+      B. Konfirmasi ke Buyer
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="pb-b"></div></div>
+    </div>
+    <div id="cl-b">
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Harga fix sudah disepakati dan terdokumentasi</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Volume awal sudah clear</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Alamat lengkap penerima sudah didapat</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Nomor kontak penerima aktif sudah tersimpan</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Jam bongkar barang sudah diketahui</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Sistem dan besaran DP sudah disepakati</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Siapa yang menanggung ongkir sudah jelas</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Jadwal kebutuhan barang sudah ada</label></div>
+    </div>
+  </div>
+
+  <!-- Checklist C -->
+  <div class="checklist-group" id="cg-c">
+    <div class="checklist-group-title">
+      C. Sebelum Barang Jalan <span class="badge badge-wajib">Kritis</span>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="pb-c"></div></div>
+    </div>
+    <div id="cl-c">
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>DP dari buyer sudah masuk ke rekening (cek mutasi)</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Supplier sudah dikonfirmasi ready stock</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Kualitas barang sudah diverifikasi (kadar air, jenis kayu)</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Jadwal kirim sudah disepakati dengan supplier dan ekspedisi</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Driver dan nomor plat kendaraan sudah diketahui</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Alamat lengkap tujuan sudah dipegang driver</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Kontak penerima di lokasi buyer sudah tersedia</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Nota Perusahaan dari supplier sudah ada di dalam kendaraan</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Foto barang sebelum loading sudah diambil</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Foto saat loading sudah diambil</label></div>
+    </div>
+  </div>
+
+  <!-- Checklist D -->
+  <div class="checklist-group" id="cg-d">
+    <div class="checklist-group-title">
+      D. Saat Pengiriman Berlangsung
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="pb-d"></div></div>
+    </div>
+    <div id="cl-d">
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Update posisi kendaraan secara berkala</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Buyer sudah diinformasikan estimasi waktu tiba</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Penerima dipastikan standby di lokasi</label></div>
+    </div>
+  </div>
+
+  <!-- Checklist E -->
+  <div class="checklist-group" id="cg-e">
+    <div class="checklist-group-title">
+      E. Setelah Barang Sampai
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="pb-e"></div></div>
+    </div>
+    <div id="cl-e">
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Buyer konfirmasi barang sudah diterima</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Komplain (jika ada) sudah dicatat dan ditindaklanjuti</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Invoice pelunasan sudah dikirimkan ke buyer</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Pelunasan sudah masuk ke rekening</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Semua bukti transaksi sudah diarsipkan</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Evaluasi proses pengiriman sudah dilakukan</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Pelajaran untuk transaksi berikutnya sudah dicatat</label></div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:12px;flex-wrap:wrap;">
+    <button class="btn-primary" onclick="resetChecklist()">Reset Semua Checklist</button>
+    <button class="btn-outline" onclick="window.print()" style="border-color:var(--color-sawdust);color:var(--color-sawdust);">⎙ Cetak Checklist</button>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-brand">KAYU CUAN</div>
+  <p>Panduan Distribusi Serbuk Kayu Profesional</p>
+  <p><em>"Bisnis yang kuat bukan dibangun dari transaksi besar pertama, tetapi dari kemampuan menjalankan setiap transaksi secara aman, detail, dan konsisten."</em></p>
+  <div class="footer-meta">
+    Referensi: Playbook Distribusi Serbuk Kayu & Analisis Strategis Distribusi Serbuk Kayu (Tangerang–Banten, 2024–2025)<br>
+    Versi: 1.0 · Terakhir diperbarui: 2025
+  </div>
+</footer>
+
+</div><!-- end page-wrap -->
+
+<script>
+// ===== ACCORDION =====
+function toggleAcc(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+
+// ===== NAV ACTIVE HIGHLIGHT =====
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('data-section') === id);
+      });
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+sections.forEach(s => observer.observe(s));
+
+// ===== CHECKLIST =====
+function toggleCheck(item) {
+  const cb = item.querySelector('input[type="checkbox"]');
+  cb.checked = !cb.checked;
+  item.classList.toggle('checked', cb.checked);
+  saveChecklist();
+  updateProgress();
+}
+
+function updateProgress() {
+  const groups = [
+    { id: 'cl-a', pb: 'pb-a' },
+    { id: 'cl-b', pb: 'pb-b' },
+    { id: 'cl-c', pb: 'pb-c' },
+    { id: 'cl-d', pb: 'pb-d' },
+    { id: 'cl-e', pb: 'pb-e' },
+  ];
+  groups.forEach(({ id, pb }) => {
+    const group = document.getElementById(id);
+    if (!group) return;
+    const all = group.querySelectorAll('input[type="checkbox"]');
+    const checked = group.querySelectorAll('input[type="checkbox"]:checked');
+    const pct = all.length ? (checked.length / all.length) * 100 : 0;
+    document.getElementById(pb).style.width = pct + '%';
+  });
+}
+
+function saveChecklist() {
+  const checkboxes = document.querySelectorAll('.checklist-item input[type="checkbox"]');
+  const state = Array.from(checkboxes).map(cb => cb.checked);
+  try { localStorage.setItem('kayucuan_checklist', JSON.stringify(state)); } catch(e) {}
+}
+
+function loadChecklist() {
+  try {
+    const state = JSON.parse(localStorage.getItem('kayucuan_checklist') || '[]');
+    const items = document.querySelectorAll('.checklist-item');
+    items.forEach((item, i) => {
+      if (state[i]) {
+        item.querySelector('input').checked = true;
+        item.classList.add('checked');
+      }
+    });
+  } catch(e) {}
+  updateProgress();
+}
+
+function resetChecklist() {
+  document.querySelectorAll('.checklist-item').forEach(item => {
+    item.querySelector('input').checked = false;
+    item.classList.remove('checked');
+  });
+  try { localStorage.removeItem('kayucuan_checklist'); } catch(e) {}
+  updateProgress();
+}
+
+// ===== SEARCH CHECKLIST =====
+function filterChecklist(query) {
+  const q = query.toLowerCase().trim();
+  document.querySelectorAll('.checklist-item').forEach(item => {
+    const label = item.querySelector('label').textContent.toLowerCase();
+    item.style.display = (!q || label.includes(q)) ? '' : 'none';
+  });
+}
+
+// ===== INIT =====
+loadChecklist();
+
+// Open first accordion by default
+document.querySelectorAll('.accordion').forEach((acc, i) => {
+  if (i === 0) acc.classList.add('open');
+});
+</script>
+</body>
+</html>
